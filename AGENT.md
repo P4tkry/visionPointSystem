@@ -264,3 +264,7 @@ Każda zmiana:
 
 ## 15. Dziennik zmian (agent)
 - 2026-01-07: Zainicjalizowano projekt Next.js (App Router, TS), dodano Prisma+SQLite i szkic landing page.
+
+- 2026-01-07: Dodano przyklad .env, klienta Prisma oraz poczatkowa migracje SQLite.
+- 2026-01-07: Zaktualizowano .gitignore o baze SQLite i wygenerowanego klienta Prisma.
+- 2026-01-07: Dodano wyjatek w .gitignore dla .env.example.
