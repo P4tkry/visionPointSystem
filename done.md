@@ -9,3 +9,4 @@
 - 2026-01-07: Added `.env.example`, Prisma client helper, and initial SQLite migration.
 - 2026-01-07: Updated `.gitignore` for SQLite DB and generated Prisma client output.
 - 2026-01-07: Allowed `.env.example` to be committed.
+- 2026-01-07: Added auth utilities, JWT session handling, RBAC middleware, and basic auth/admin/therapist pages.

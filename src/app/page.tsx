@@ -5,7 +5,7 @@ export default function Home() {
       <div className="pointer-events-none absolute -right-28 -top-20 h-80 w-80 rounded-full bg-[var(--color-lavender)] opacity-80 blur-3xl" />
       <div className="pointer-events-none absolute bottom-0 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-[var(--color-blush)] opacity-60 blur-3xl" />
 
-      <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6">
+      <header className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-6">
         <div className="flex items-center gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--color-accent)]/15 text-sm font-semibold text-[var(--color-accent-strong)]">
             VP
@@ -23,12 +23,26 @@ export default function Home() {
             Wartosci
           </a>
         </nav>
-        <a
-          className="rounded-full bg-[var(--color-accent)] px-5 py-2 text-sm font-semibold text-white shadow-[var(--shadow-soft)] transition hover:bg-[var(--color-accent-strong)]"
-          href="#start"
-        >
-          Rozpocznij chat
-        </a>
+        <div className="flex flex-wrap items-center gap-3">
+          <a
+            className="text-sm font-semibold text-[var(--color-ink-soft)] transition hover:text-[var(--color-ink)]"
+            href="/login"
+          >
+            Zaloguj sie
+          </a>
+          <a
+            className="rounded-full border border-[var(--color-border)] px-4 py-2 text-sm font-semibold text-[var(--color-ink)] transition hover:bg-white/70"
+            href="/register"
+          >
+            Zaloz konto
+          </a>
+          <a
+            className="rounded-full bg-[var(--color-accent)] px-5 py-2 text-sm font-semibold text-white shadow-[var(--shadow-soft)] transition hover:bg-[var(--color-accent-strong)]"
+            href="/chat/anonymous"
+          >
+            Rozpocznij chat
+          </a>
+        </div>
       </header>
 
       <main className="mx-auto flex w-full max-w-6xl flex-col gap-16 px-6 pb-20 pt-8">
@@ -50,7 +64,7 @@ export default function Home() {
             <div className="reveal reveal-delay-2 flex flex-wrap gap-4">
               <a
                 className="rounded-full bg-[var(--color-ink)] px-6 py-3 text-sm font-semibold text-white shadow-[var(--shadow-soft)] transition hover:-translate-y-0.5 hover:bg-black"
-                href="#start"
+                href="/chat/anonymous"
               >
                 Rozpocznij chat
               </a>
@@ -145,7 +159,7 @@ export default function Home() {
             </h2>
             <a
               className="rounded-full border border-[var(--color-border)] px-5 py-2 text-sm font-semibold text-[var(--color-ink)] transition hover:bg-white/70"
-              href="#start"
+              href="/chat/anonymous"
             >
               Zobacz dostepnych specjalistow
             </a>
@@ -182,13 +196,13 @@ export default function Home() {
           <div className="mt-6 flex flex-wrap justify-center gap-4">
             <a
               className="rounded-full bg-[var(--color-ink)] px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5"
-              href="#"
+              href="/chat/anonymous"
             >
               Rozpocznij chat
             </a>
             <a
               className="rounded-full border border-[var(--color-border)] bg-white/70 px-6 py-3 text-sm font-semibold text-[var(--color-ink)] transition hover:-translate-y-0.5"
-              href="#"
+              href="/register"
             >
               Zarejestruj sie
             </a>

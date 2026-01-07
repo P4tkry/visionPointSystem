@@ -268,3 +268,4 @@ Każda zmiana:
 - 2026-01-07: Dodano przyklad .env, klienta Prisma oraz poczatkowa migracje SQLite.
 - 2026-01-07: Zaktualizowano .gitignore o baze SQLite i wygenerowanego klienta Prisma.
 - 2026-01-07: Dodano wyjatek w .gitignore dla .env.example.
+- 2026-01-07: Dodano logowanie/rejestracje, sesje JWT, middleware RBAC oraz podstawowe panele.
