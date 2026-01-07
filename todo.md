@@ -27,11 +27,13 @@
 
 ## 4. User flows & pages (Next.js)
 - [x] Landing page hero with CTA + values.
+- [x] Landing page refresh (stronger hero, layout polish).
 - [x] Anonymous chat flow: therapist selection -> chat.
 - [x] Auth pages (register/login).
 - [ ] User dashboard with chat history and start new chat.
 - [x] Therapist dashboard (if needed for availability).
-- [x] Admin tools to promote USER -> THERAPIST.
+- [x] Admin tools: list users + one-click promote flow.
+- [x] Global navbar with login/profile state.
 
 ## 5. UI/UX styling (per spec)
 - [x] Warm, calm, human-centered visuals.
@@ -47,3 +49,5 @@
 - [x] Basic smoke tests for auth and chat flows.
 - [x] Ensure anonymous chat leaves no visible history.
 - [x] Verify role middleware on protected routes.
+- [x] Add remaining e2e tests (admin list, navbar, waiting screen).
+- [x] Client-side form validation with Formik.

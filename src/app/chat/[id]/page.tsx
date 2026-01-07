@@ -5,12 +5,17 @@ import { getSessionCookieName, verifySessionToken } from "@/lib/session";
 import ChatRoom from "./ChatRoom";
 
 type ChatPageProps = {
-  params: { id: string };
+  params?: Promise<{ id?: string }>;
 };
 
 export default async function ChatPage({ params }: ChatPageProps) {
+  const resolvedParams = params ? await params : undefined;
+  if (!resolvedParams?.id) {
+    notFound();
+  }
+
   const chat = await prisma.chat.findUnique({
-    where: { id: params.id },
+    where: { id: resolvedParams.id },
     include: {
       messages: {
         orderBy: { createdAt: "asc" },
@@ -50,13 +55,11 @@ export default async function ChatPage({ params }: ChatPageProps) {
     );
   }
 
-  const initialMessages = chat.userId
-    ? chat.messages.map((message) => ({
-        senderType: message.senderType,
-        content: message.content,
-        createdAt: message.createdAt.toISOString(),
-      }))
-    : [];
+  const initialMessages = chat.messages.map((message) => ({
+    senderType: message.senderType,
+    content: message.content,
+    createdAt: message.createdAt.toISOString(),
+  }));
 
   return (
     <div className="mx-auto flex min-h-screen w-full max-w-5xl flex-col gap-8 px-6 py-16">

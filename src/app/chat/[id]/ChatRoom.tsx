@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 type MessageItem = {
-  senderType: "ANON" | "USER" | "THERAPIST";
+  senderType: "ANON" | "USER" | "THERAPIST" | "SYSTEM";
   content: string;
   createdAt: string;
 };
@@ -18,6 +18,10 @@ export default function ChatRoom({ chatId, initialMessages }: ChatRoomProps) {
   const [draft, setDraft] = useState("");
   const socketRef = useRef<WebSocket | null>(null);
   const retryRef = useRef(0);
+  const [selfType, setSelfType] = useState<MessageItem["senderType"] | null>(
+    null
+  );
+  const [hasTherapist, setHasTherapist] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -36,6 +40,30 @@ export default function ChatRoom({ chatId, initialMessages }: ChatRoomProps) {
       socket.addEventListener("message", (event) => {
         try {
           const data = JSON.parse(event.data);
+          if (data.type === "joined") {
+            setSelfType(data.senderType);
+            if (data.senderType === "THERAPIST") {
+              setHasTherapist(true);
+            }
+            return;
+          }
+          if (data.type === "presence") {
+            if (data.senderType === "THERAPIST") {
+              const joined = data.status === "joined";
+              setHasTherapist(joined);
+              if (joined && data.therapistName) {
+                setMessages((prev) => [
+                  ...prev,
+                  {
+                    senderType: "SYSTEM",
+                    content: `Terapeuta ${data.therapistName} dolaczyl do rozmowy.`,
+                    createdAt: new Date().toISOString(),
+                  },
+                ]);
+              }
+            }
+            return;
+          }
           if (data.type === "message") {
             setMessages((prev) => [
               ...prev,
@@ -43,6 +71,16 @@ export default function ChatRoom({ chatId, initialMessages }: ChatRoomProps) {
                 senderType: data.senderType,
                 content: data.content,
                 createdAt: data.createdAt,
+              },
+            ]);
+          }
+          if (data.type === "system" && typeof data.content === "string") {
+            setMessages((prev) => [
+              ...prev,
+              {
+                senderType: "SYSTEM",
+                content: data.content,
+                createdAt: data.createdAt ?? new Date().toISOString(),
               },
             ]);
           }
@@ -77,15 +115,41 @@ export default function ChatRoom({ chatId, initialMessages }: ChatRoomProps) {
     setDraft("");
   };
 
+  const showWaiting = selfType !== "THERAPIST" && !hasTherapist;
+
   return (
     <div className="surface-card flex min-h-[60vh] flex-col rounded-3xl p-6">
       <div className="flex-1 space-y-4 overflow-auto pr-2">
         {messages.length === 0 ? (
-          <p className="text-sm text-[var(--color-ink-soft)]">
-            Rozmowa jeszcze sie nie rozpoczela.
-          </p>
+          showWaiting ? (
+            <div className="flex h-full flex-col items-center justify-center gap-4 text-center">
+              <div className="waiting-pulse">
+                <span />
+                <span />
+                <span />
+              </div>
+              <div>
+                <p className="text-sm uppercase tracking-[0.2em] text-[var(--color-ink-soft)]">
+                  Czekamy na terapeute
+                </p>
+                <p className="mt-2 text-sm text-[var(--color-ink)]">
+                  Terapeuta dolaczy do rozmowy za chwile.
+                </p>
+              </div>
+            </div>
+          ) : (
+            <p className="text-sm text-[var(--color-ink-soft)]">
+              Rozmowa jeszcze sie nie rozpoczela.
+            </p>
+          )
         ) : (
-          messages.map((message, index) => (
+          <>
+            {showWaiting && (
+              <div className="rounded-2xl border border-[var(--color-border)] bg-white/70 px-4 py-3 text-xs text-[var(--color-ink-soft)]">
+                Czekamy na dolaczenie terapeuty.
+              </div>
+            )}
+            {messages.map((message, index) => (
             <div
               key={`${message.createdAt}-${index}`}
               className={`max-w-[75%] rounded-2xl px-4 py-3 text-sm ${
@@ -93,19 +157,24 @@ export default function ChatRoom({ chatId, initialMessages }: ChatRoomProps) {
                   ? "bg-[var(--color-lavender)]"
                   : message.senderType === "USER"
                     ? "bg-[var(--color-mint)]"
-                    : "bg-white/80"
+                    : message.senderType === "SYSTEM"
+                      ? "bg-[var(--color-blush)] text-[var(--color-ink)]"
+                      : "bg-white/80"
               }`}
             >
-              <p className="text-xs uppercase tracking-[0.2em] text-[var(--color-ink-soft)]">
-                {message.senderType === "THERAPIST"
-                  ? "Terapeuta"
-                  : message.senderType === "USER"
-                    ? "Ty"
-                    : "Anonim"}
-              </p>
+              {message.senderType !== "SYSTEM" && (
+                <p className="text-xs uppercase tracking-[0.2em] text-[var(--color-ink-soft)]">
+                  {message.senderType === "THERAPIST"
+                    ? "Terapeuta"
+                    : message.senderType === "USER"
+                      ? "Ty"
+                      : "Anonim"}
+                </p>
+              )}
               <p className="mt-2 text-[var(--color-ink)]">{message.content}</p>
             </div>
-          ))
+            ))}
+          </>
         )}
       </div>
       <div className="mt-6 flex gap-3">
@@ -113,6 +182,12 @@ export default function ChatRoom({ chatId, initialMessages }: ChatRoomProps) {
           className="flex-1 rounded-2xl border border-[var(--color-border)] bg-white/70 px-4 py-3 text-sm outline-none focus:border-[var(--color-accent)]"
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" && !event.shiftKey) {
+              event.preventDefault();
+              sendMessage();
+            }
+          }}
           placeholder="Napisz wiadomosc..."
         />
         <button

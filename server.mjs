@@ -56,6 +56,17 @@ function addToRoom(chatId, ws) {
   rooms.get(chatId).add(ws);
 }
 
+function broadcastToRoom(chatId, payload) {
+  const room = rooms.get(chatId);
+  if (!room) return;
+  const message = JSON.stringify(payload);
+  for (const client of room) {
+    if (client.readyState === client.OPEN) {
+      client.send(message);
+    }
+  }
+}
+
 function removeFromRoom(chatId, ws) {
   const room = rooms.get(chatId);
   if (!room) return;
@@ -101,6 +112,25 @@ async function handleJoin(ws, req, chatId) {
   addToRoom(chatId, ws);
 
   ws.send(JSON.stringify({ type: "joined", chatId, senderType }));
+
+  let therapistName = null;
+  if (senderType === "THERAPIST") {
+    const therapist = await prisma.user.findUnique({
+      where: { id: senderUserId },
+      select: { firstName: true, lastName: true },
+    });
+    if (therapist) {
+      therapistName = `${therapist.firstName} ${therapist.lastName}`;
+    }
+  }
+
+  broadcastToRoom(chatId, {
+    type: "presence",
+    chatId,
+    senderType,
+    status: "joined",
+    therapistName,
+  });
 }
 
 async function handleMessage(ws, content) {
@@ -116,18 +146,14 @@ async function handleMessage(ws, content) {
   if (!chat) return;
 
   const createdAt = new Date().toISOString();
-  let persisted = null;
-
-  if (chat.userId) {
-    persisted = await prisma.message.create({
-      data: {
-        chatId,
-        senderType: ws.senderType,
-        senderUserId: ws.senderUserId,
-        content,
-      },
-    });
-  }
+  const persisted = await prisma.message.create({
+    data: {
+      chatId,
+      senderType: ws.senderType,
+      senderUserId: ws.senderUserId,
+      content,
+    },
+  });
 
   const payload = {
     type: "message",
@@ -188,6 +214,12 @@ wss.on("connection", (ws, req) => {
 
   ws.on("close", () => {
     if (ws.chatId) {
+      broadcastToRoom(ws.chatId, {
+        type: "presence",
+        chatId: ws.chatId,
+        senderType: ws.senderType,
+        status: "left",
+      });
       removeFromRoom(ws.chatId, ws);
     }
   });

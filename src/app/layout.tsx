@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Manrope } from "next/font/google";
 import "./globals.css";
+import Navbar from "@/components/Navbar";
 
 const displayFont = Fraunces({
   variable: "--font-display",
@@ -28,6 +29,7 @@ export default function RootLayout({
   return (
     <html lang="pl">
       <body className={`${displayFont.variable} ${bodyFont.variable} antialiased`}>
+        <Navbar />
         {children}
       </body>
     </html>

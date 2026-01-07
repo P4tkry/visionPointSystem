@@ -1,7 +1,10 @@
 import { prisma } from "@/lib/prisma";
+import { cleanupOrphanTherapistProfiles } from "@/lib/therapists";
 
 export default async function NewChatPage() {
+  await cleanupOrphanTherapistProfiles();
   const therapists = await prisma.therapistProfile.findMany({
+    where: { user: { role: "THERAPIST" } },
     include: { user: true },
   });
 
@@ -40,15 +43,12 @@ export default async function NewChatPage() {
                   {therapist.bio}
                 </p>
               )}
-              <form action="/api/chats" method="post" className="mt-5">
-                <input type="hidden" name="therapistId" value={therapist.userId} />
-                <button
-                  className="rounded-full bg-[var(--color-ink)] px-5 py-2 text-sm font-semibold text-white"
-                  type="submit"
-                >
-                  Rozpocznij rozmowe
-                </button>
-              </form>
+              <a
+                className="mt-5 inline-flex rounded-full bg-[var(--color-ink)] px-5 py-2 text-sm font-semibold text-white"
+                href={`/chat/start?therapistId=${therapist.userId}`}
+              >
+                Rozpocznij rozmowe
+              </a>
             </div>
           ))}
         </section>

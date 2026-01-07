@@ -1,59 +1,13 @@
 import Image from "next/image";
 import type { IconType } from "react-icons";
-import {
-  FiHeart,
-  FiShield,
-  FiUsers,
-  FiFeather,
-  FiEyeOff,
-} from "react-icons/fi";
+import { FiHeart, FiShield, FiUsers, FiFeather, FiEyeOff } from "react-icons/fi";
 
 export default function Home() {
   return (
     <div className="relative min-h-screen overflow-hidden">
-      <div className="pointer-events-none absolute -left-24 top-24 h-72 w-72 rounded-full bg-[var(--color-mint)] opacity-70 blur-3xl" />
-      <div className="pointer-events-none absolute -right-28 -top-20 h-80 w-80 rounded-full bg-[var(--color-lavender)] opacity-80 blur-3xl" />
+      <div className="pointer-events-none absolute -left-20 top-32 h-64 w-64 rounded-full bg-[var(--color-mint)] opacity-70 blur-3xl" />
+      <div className="pointer-events-none absolute -right-24 -top-16 h-72 w-72 rounded-full bg-[var(--color-lavender)] opacity-80 blur-3xl" />
       <div className="pointer-events-none absolute bottom-0 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-[var(--color-blush)] opacity-60 blur-3xl" />
-
-      <header className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-6">
-        <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--color-accent)]/15 text-sm font-semibold text-[var(--color-accent-strong)]">
-            VP
-          </div>
-          <span className="font-display text-xl tracking-tight">VisionPoint</span>
-        </div>
-        <nav className="hidden items-center gap-8 text-sm text-[var(--color-ink-soft)] md:flex">
-          <a className="transition hover:text-[var(--color-ink)]" href="#o-projekcie">
-            O projekcie
-          </a>
-          <a className="transition hover:text-[var(--color-ink)]" href="#jak-dziala">
-            Jak dziala
-          </a>
-          <a className="transition hover:text-[var(--color-ink)]" href="#wartosci">
-            Wartosci
-          </a>
-        </nav>
-        <div className="flex flex-wrap items-center gap-3">
-          <a
-            className="text-sm font-semibold text-[var(--color-ink-soft)] transition hover:text-[var(--color-ink)]"
-            href="/login"
-          >
-            Zaloguj sie
-          </a>
-          <a
-            className="rounded-full border border-[var(--color-border)] px-4 py-2 text-sm font-semibold text-[var(--color-ink)] transition hover:bg-white/70"
-            href="/register"
-          >
-            Zaloz konto
-          </a>
-          <a
-            className="rounded-full bg-[var(--color-accent)] px-5 py-2 text-sm font-semibold text-white shadow-[var(--shadow-soft)] transition hover:bg-[var(--color-accent-strong)]"
-            href="/chat/anonymous"
-          >
-            Rozpocznij chat
-          </a>
-        </div>
-      </header>
 
       <main className="mx-auto flex w-full max-w-6xl flex-col gap-16 px-6 pb-20 pt-8">
         <section className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
@@ -92,39 +46,52 @@ export default function Home() {
             </div>
           </div>
           <div className="grid gap-4">
-            <div className="surface-card reveal rounded-3xl p-4">
+            <div className="surface-card reveal rounded-[28px] p-4">
               <Image
                 src="/visionpoint-hero.svg"
                 alt="Ilustracja wizji VisionPoint"
                 width={640}
                 height={520}
-                className="h-auto w-full rounded-3xl"
+                className="h-auto w-full rounded-[24px]"
                 priority
               />
             </div>
-            <div className="surface-card reveal rounded-3xl p-6">
-              <p className="text-xs uppercase tracking-[0.2em] text-[var(--color-ink-soft)]">
-                Czat anonimowy
-              </p>
-              <p className="mt-4 text-lg font-semibold text-[var(--color-ink)]">
-                Rozmawiaj swobodnie, bez konta i bez historii po zakonczeniu.
-              </p>
-              <p className="mt-3 text-sm text-[var(--color-ink-soft)]">
-                Wybierz terapeute i otrzymaj wsparcie w bezpiecznej przestrzeni.
-              </p>
-            </div>
-            <div className="surface-card reveal reveal-delay-1 rounded-3xl p-6">
-              <p className="text-xs uppercase tracking-[0.2em] text-[var(--color-ink-soft)]">
-                Czat zalogowany
-              </p>
-              <p className="mt-4 text-lg font-semibold text-[var(--color-ink)]">
-                Kontynuuj rozmowy i wracaj do historii, gdy tego potrzebujesz.
-              </p>
-              <p className="mt-3 text-sm text-[var(--color-ink-soft)]">
-                Twoj profil daje dostep do spersonalizowanych rekomendacji.
-              </p>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="surface-card reveal rounded-3xl p-5">
+                <p className="text-xs uppercase tracking-[0.2em] text-[var(--color-ink-soft)]">
+                  Start anonimowy
+                </p>
+                <p className="mt-3 text-base font-semibold text-[var(--color-ink)]">
+                  Bez konta, bez presji, bez historii po zakonczeniu.
+                </p>
+              </div>
+              <div className="surface-card reveal rounded-3xl p-5">
+                <p className="text-xs uppercase tracking-[0.2em] text-[var(--color-ink-soft)]">
+                  Opieka specjalisty
+                </p>
+                <p className="mt-3 text-base font-semibold text-[var(--color-ink)]">
+                  Widoczni terapeuci i bezpieczne pokoje rozmow.
+                </p>
+              </div>
             </div>
           </div>
+        </section>
+
+        <section className="grid gap-4 md:grid-cols-3">
+          {[
+            { title: "24/7 wsparcie", body: "Rozpocznij rozmowe, kiedy tego potrzebujesz." },
+            { title: "0% presji", body: "Rozmowy bez ocen i narzucania tempa." },
+            { title: "100% poufnosci", body: "Dane w rozmowie pozostaja w przestrzeni zaufania." },
+          ].map((item) => (
+            <div key={item.title} className="surface-card reveal rounded-3xl p-6">
+              <h3 className="text-lg font-semibold text-[var(--color-ink)]">
+                {item.title}
+              </h3>
+              <p className="mt-3 text-sm leading-6 text-[var(--color-ink-soft)]">
+                {item.body}
+              </p>
+            </div>
+          ))}
         </section>
 
         <section id="o-projekcie" className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">

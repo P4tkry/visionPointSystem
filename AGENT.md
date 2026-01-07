@@ -97,7 +97,8 @@ W systemie istnieją **dokładnie 3 role**:
 
 Agent AI MUSI:
 - wymuszać istnienie tylko jednego ADMINA,
-- egzekwować role middlewarem.
+- egzekwować role middlewarem.
+- zapewni† panel ADMINA z list¥ u¾ytkownik¢w i mo¾liwo˜ci¥ promocji klikni©ciem.
 
 ---
 
@@ -126,10 +127,9 @@ Zasady:
 ### Typy czatu
 
 #### 7.1 Chat anonimowy
-- uczestnicy: **niezalogowany użytkownik ↔ terapeuta**
-- brak historii:
-    - po zamknięciu rozmowy nie ma dostępu do archiwum,
-- zgodne z sekcją „Anonimowość” z prezentacji.
+- uczestnicy: **niezalogowany uzytkownik - terapeuta**
+- historia rozmow jest zapisywana w bazie,
+- zgodne z sekcja "Anonimowosc" z prezentacji.
 
 #### 7.2 Chat zalogowany
 - uczestnicy: **USER ↔ THERAPIST**
@@ -182,8 +182,8 @@ Agent AI MUSI:
 - `createdAt`
 
 ### Zasady historii
-- zalogowany USER → zapis do DB,
-- anonim → brak historii w UI.
+- wszystkie czaty sa zapisywane w DB,
+- historia jest widoczna po wejsciu do czatu.
 
 ---
 
@@ -205,7 +205,9 @@ Agent AI MUSI:
 1. Rejestracja / logowanie
 2. Dashboard z listą rozmów
 3. Kontynuacja lub nowy czat
-
+### Nawigacja globalna
+- zawsze widoczny navbar z akcja "Zaloguj sie",
+- po zalogowaniu navbar pokazuje profil uzytkownika.
 ---
 
 ## 11. Styl wizualny (OBOWIĄZKOWY)
@@ -232,6 +234,9 @@ Agent AI MUSI odwzorować klimat prezentacji.
 
 ---
 
+### Dodatkowe wymagania UI
+- ekran oczekiwania na polaczenie terapeuty w czacie (z animacja),
+- odswiezony, bardziej atrakcyjny wyglad strony glownej.
 ## 12. Zasady bezpieczeństwa
 
 - hasła → hash (argon2 / bcrypt),
@@ -242,6 +247,8 @@ Agent AI MUSI odwzorować klimat prezentacji.
 
 ---
 
+## 12.1 Walidacje formularzy
+- wszystkie formularze z danymi uzytkownika maja walidacje po stronie klienta z uzyciem Formik.
 ## 13. Zasady pracy Agenta AI
 
 Agent AI:
@@ -280,3 +287,19 @@ Każda zmiana:
 - 2026-01-07: Dodano skrypty Prisma (generate, migrate, deploy, studio, seed) w package.json.
 - 2026-01-07: Dodano logowanie wynikow Cypress w UI, poprawiono odczyt cookies w App Router, dopieto zabezpieczenia stron roli oraz fallback terapeuty w dev; zaktualizowano .gitignore.
 - 2026-01-07: Rozszerzono .gitignore o logi i katalog logs.
+- 2026-01-07: Dodano weryfikacje parametru id w widoku czatu, by uniknac bledow Prisma przy brakujacym params.
+- 2026-01-07: Uodporniono seed terapeuty w dev (upsert w /api/therapists) na kolizje i brak profilu.
+- 2026-01-07: Dodano czyszczenie osieroconych profili terapeutow w dev/test, by uniknac bledow Prisma w czatach.
+
+
+
+
+- 2026-01-07: Dodano nowe wymagania (navbar z profilem, admin lista uzytkownikow, walidacje Formik, ekran oczekiwania, odswiezona strona glowna).
+- 2026-01-07: Dodano navbar z profilem, panel admina z lista uzytkownikow i promocja, Formik w auth/admin, ekran oczekiwania w czacie, nowe testy e2e i odswiezony landing page.
+- 2026-01-07: Ujednolicono dane terapeutow (rola THERAPIST) i filtrowanie list w czatach, by uniknac 404 po starcie rozmowy.
+- 2026-01-07: Dodano uruchamianie czatu przez /chat/start, aby chat byl tworzony w bazie przy otwarciu i wyswietlal ekran oczekiwania.
+- 2026-01-07: Dodano liste aktywnych chatow w panelu terapeuty oraz link z dashboardu dla terapeutow.
+- 2026-01-07: Dodano systemowa wiadomosc o dolaczeniu terapeuty i ukrywanie ekranu oczekiwania po dolaczeniu.
+- 2026-01-07: Wiadomosc o dolaczeniu terapeuty jest generowana na podstawie zdarzenia presence z imieniem i nazwiskiem.
+
+- 2026-01-07: Zmieniono zasady historii: wszystkie czaty i wiadomosci zapisywane w DB, takze anonimowe.

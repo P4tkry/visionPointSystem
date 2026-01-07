@@ -59,6 +59,22 @@ export default async function DashboardPage() {
             Rozpocznij chat
           </a>
         </div>
+        {(user?.role === "THERAPIST" || user?.role === "ADMIN") && (
+          <div className="surface-card rounded-3xl p-6 md:col-span-2">
+            <h2 className="text-lg font-semibold text-[var(--color-ink)]">
+              Aktywne czaty terapeuty
+            </h2>
+            <p className="mt-3 text-sm text-[var(--color-ink-soft)]">
+              Przejdz do panelu terapeuty, aby zobaczyc aktywne rozmowy.
+            </p>
+            <a
+              className="mt-4 inline-flex rounded-full border border-[var(--color-border)] px-5 py-2 text-sm font-semibold text-[var(--color-ink)] transition hover:bg-white/70"
+              href="/therapist"
+            >
+              Zobacz aktywne czaty
+            </a>
+          </div>
+        )}
       </section>
     </div>
   );

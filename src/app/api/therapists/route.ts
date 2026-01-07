@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { hashPassword } from "@/lib/auth";
+import { cleanupOrphanTherapistProfiles } from "@/lib/therapists";
 
 const devTherapistEmail =
   process.env.THERAPIST_EMAIL || "therapist@visionpoint.local";
@@ -14,58 +15,52 @@ const devTherapistSpecialization =
   process.env.THERAPIST_SPECIALIZATION || "Komunikacja w zwiazku";
 
 async function ensureDevTherapist() {
-  const existingProfile = await prisma.therapistProfile.findFirst({
-    include: { user: true },
-  });
-
+  const existingProfile = await prisma.therapistProfile.findFirst();
   if (existingProfile) {
     return;
   }
 
-  const existingUser = await prisma.user.findUnique({
-    where: { email: devTherapistEmail },
-  });
-
-  if (existingUser) {
-    await prisma.user.update({
-      where: { id: existingUser.id },
-      data: {
-        role: "THERAPIST",
-        therapistProfile: {
-          create: {
-            specialization: devTherapistSpecialization,
-            bio: "Pomagam odnalezc spokoj w relacjach i budowac bezpieczna komunikacje.",
-          },
-        },
-      },
-    });
-    return;
-  }
-
   const passwordHash = await hashPassword(devTherapistPassword);
-  await prisma.user.create({
-    data: {
+  const user = await prisma.user.upsert({
+    where: { email: devTherapistEmail },
+    create: {
       email: devTherapistEmail,
       passwordHash,
       firstName: devTherapistFirstName,
       lastName: devTherapistLastName,
       role: "THERAPIST",
-      therapistProfile: {
-        create: {
-          specialization: devTherapistSpecialization,
-          bio: "Pomagam odnalezc spokoj w relacjach i budowac bezpieczna komunikacje.",
-        },
-      },
+    },
+    update: {
+      role: "THERAPIST",
+    },
+  });
+
+  await prisma.therapistProfile.upsert({
+    where: { userId: user.id },
+    create: {
+      userId: user.id,
+      specialization: devTherapistSpecialization,
+      bio: "Pomagam odnalezc spokoj w relacjach i budowac bezpieczna komunikacje.",
+    },
+    update: {
+      specialization: devTherapistSpecialization,
+      bio: "Pomagam odnalezc spokoj w relacjach i budowac bezpieczna komunikacje.",
     },
   });
 }
 
 export async function GET() {
   if (process.env.NODE_ENV !== "production") {
+    await cleanupOrphanTherapistProfiles();
     await ensureDevTherapist();
   }
 
   const therapists = await prisma.therapistProfile.findMany({
+    where: {
+      user: {
+        role: "THERAPIST",
+      },
+    },
     include: {
       user: true,
     },
