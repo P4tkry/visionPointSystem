@@ -12,3 +12,4 @@
 - 2026-01-07: Added auth utilities, JWT session handling, RBAC middleware, and basic auth/admin/therapist pages.
 - 2026-01-07: Added WebSocket server, chat endpoints, and chat UI skeleton for anonymous and logged-in flows.
 - 2026-01-07: Added basic WebSocket reconnect handling in the chat client.
+- 2026-01-07: Updated `todo.md` to reflect completed setup, auth, and chat milestones.
