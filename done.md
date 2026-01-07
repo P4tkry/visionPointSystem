@@ -13,3 +13,4 @@
 - 2026-01-07: Added WebSocket server, chat endpoints, and chat UI skeleton for anonymous and logged-in flows.
 - 2026-01-07: Added basic WebSocket reconnect handling in the chat client.
 - 2026-01-07: Updated `todo.md` to reflect completed setup, auth, and chat milestones.
+- 2026-01-07: Added Prisma seed script for initial ADMIN and THERAPIST accounts.
