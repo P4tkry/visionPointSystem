@@ -1,4 +1,20 @@
-export default function TherapistPage() {
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { getSessionCookieName, verifySessionToken } from "@/lib/session";
+
+export default async function TherapistPage() {
+  const cookieStore = await cookies();
+  const token = cookieStore.get(getSessionCookieName())?.value;
+  const session = token ? await verifySessionToken(token) : null;
+
+  if (!session) {
+    redirect("/login");
+  }
+
+  if (session.role !== "THERAPIST" && session.role !== "ADMIN") {
+    redirect("/dashboard");
+  }
+
   return (
     <div className="mx-auto flex min-h-screen w-full max-w-5xl flex-col gap-8 px-6 py-16">
       <header>

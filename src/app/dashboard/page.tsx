@@ -1,27 +1,15 @@
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { getSessionCookieName, verifySessionToken } from "@/lib/session";
 
 export default async function DashboardPage() {
-  const token = cookies().get(getSessionCookieName())?.value;
+  const cookieStore = await cookies();
+  const token = cookieStore.get(getSessionCookieName())?.value;
   const session = token ? await verifySessionToken(token) : null;
 
   if (!session) {
-    return (
-      <div className="mx-auto flex min-h-screen max-w-4xl items-center justify-center px-6">
-        <div className="surface-card rounded-3xl p-8 text-center">
-          <p className="text-sm text-[var(--color-ink-soft)]">
-            Sesja wygasla. Zaloguj sie ponownie.
-          </p>
-          <a
-            className="mt-4 inline-flex rounded-full bg-[var(--color-ink)] px-6 py-2 text-sm font-semibold text-white"
-            href="/login"
-          >
-            Przejdz do logowania
-          </a>
-        </div>
-      </div>
-    );
+    redirect("/login");
   }
 
   const user = await prisma.user.findUnique({ where: { id: session.userId } });

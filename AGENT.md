@@ -276,3 +276,7 @@ Każda zmiana:
 - 2026-01-07: Zmieniono generator Prisma na domyslny i przebudowano klienta.
 - 2026-01-07: Dodano grafike hero i ikonki wartosci na stronie glownej.
 - 2026-01-07: Zmieniono ikonki wartosci na react-icons i poprawiono przekierowania z uwzglednieniem hosta/proto.
+- 2026-01-07: Dodano podstawowa konfiguracje Cypress oraz testy e2e dla landing page, autoryzacji, middleware i czatow.
+- 2026-01-07: Dodano skrypty Prisma (generate, migrate, deploy, studio, seed) w package.json.
+- 2026-01-07: Dodano logowanie wynikow Cypress w UI, poprawiono odczyt cookies w App Router, dopieto zabezpieczenia stron roli oraz fallback terapeuty w dev; zaktualizowano .gitignore.
+- 2026-01-07: Rozszerzono .gitignore o logi i katalog logs.

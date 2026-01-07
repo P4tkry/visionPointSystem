@@ -22,7 +22,8 @@ export default async function ChatPage({ params }: ChatPageProps) {
     notFound();
   }
 
-  const token = cookies().get(getSessionCookieName())?.value;
+  const cookieStore = await cookies();
+  const token = cookieStore.get(getSessionCookieName())?.value;
   const session = token ? await verifySessionToken(token) : null;
 
   const isParticipant =

@@ -44,6 +44,6 @@
 - [x] Values: anonimowosc, poufnosc, empatia, realni specjalisci, prostota.
 
 ## 7. QA & validation
-- [ ] Basic smoke tests for auth and chat flows.
-- [ ] Ensure anonymous chat leaves no visible history.
-- [ ] Verify role middleware on protected routes.
+- [x] Basic smoke tests for auth and chat flows.
+- [x] Ensure anonymous chat leaves no visible history.
+- [x] Verify role middleware on protected routes.
