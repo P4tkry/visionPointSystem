@@ -261,3 +261,6 @@ Każda zmiana:
 - musi być jawna,
 - musi aktualizować AGENT.md,
 - musi być świadoma i uzasadniona.
+
+## 15. Dziennik zmian (agent)
+- 2026-01-07: Zainicjalizowano projekt Next.js (App Router, TS), dodano Prisma+SQLite i szkic landing page.

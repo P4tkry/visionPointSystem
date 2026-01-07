@@ -5,3 +5,4 @@
 - 2026-01-07: Scaffolded Next.js App Router + TypeScript project and merged standard `.gitignore` entries.
 - 2026-01-07: Added Prisma + SQLite baseline with core schema models and dotenv for Prisma CLI.
 - 2026-01-07: Crafted VisionPoint landing page skeleton, design tokens, and updated project metadata.
+- 2026-01-07: Updated `AGENT.md` change log per spec requirements.
