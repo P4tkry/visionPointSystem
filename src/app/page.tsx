@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export default function Home() {
   return (
     <div className="relative min-h-screen overflow-hidden">
@@ -82,6 +84,16 @@ export default function Home() {
             </div>
           </div>
           <div className="grid gap-4">
+            <div className="surface-card reveal rounded-3xl p-4">
+              <Image
+                src="/visionpoint-hero.svg"
+                alt="Ilustracja wizji VisionPoint"
+                width={640}
+                height={520}
+                className="h-auto w-full rounded-3xl"
+                priority
+              />
+            </div>
             <div className="surface-card reveal rounded-3xl p-6">
               <p className="text-xs uppercase tracking-[0.2em] text-[var(--color-ink-soft)]">
                 Czat anonimowy
@@ -166,17 +178,24 @@ export default function Home() {
           </div>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
             {[
-              "Anonimowosc",
-              "Poufnosc",
-              "Empatia",
-              "Realni specjalisci",
-              "Prostota",
+              { label: "Anonimowosc", icon: "/icon-anonimowosc.svg" },
+              { label: "Poufnosc", icon: "/icon-poufnosc.svg" },
+              { label: "Empatia", icon: "/icon-empatia.svg" },
+              { label: "Realni specjalisci", icon: "/icon-specjalisci.svg" },
+              { label: "Prostota", icon: "/icon-prostota.svg" },
             ].map((value) => (
               <div
-                key={value}
-                className="surface-card reveal reveal-delay-3 rounded-2xl p-5 text-sm font-semibold text-[var(--color-ink)]"
+                key={value.label}
+                className="surface-card reveal reveal-delay-3 flex flex-col items-center gap-3 rounded-2xl p-5 text-center text-sm font-semibold text-[var(--color-ink)]"
               >
-                {value}
+                <Image
+                  src={value.icon}
+                  alt=""
+                  width={72}
+                  height={72}
+                  aria-hidden="true"
+                />
+                {value.label}
               </div>
             ))}
           </div>

@@ -274,3 +274,4 @@ Każda zmiana:
 - 2026-01-07: Zaktualizowano todo.md o zakonczone zadania.
 - 2026-01-07: Dodano skrypt seed dla kont ADMIN i THERAPIST.
 - 2026-01-07: Zmieniono generator Prisma na domyslny i przebudowano klienta.
+- 2026-01-07: Dodano grafike hero i ikonki wartosci na stronie glownej.
