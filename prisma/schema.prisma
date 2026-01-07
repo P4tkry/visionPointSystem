@@ -1,0 +1,74 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  THERAPIST
+  ADMIN
+}
+
+enum SenderType {
+  ANON
+  USER
+  THERAPIST
+}
+
+model User {
+  id               String            @id @default(cuid())
+  email            String            @unique
+  passwordHash     String
+  firstName        String
+  lastName         String
+  role             Role              @default(USER)
+  createdAt        DateTime          @default(now())
+  therapistProfile TherapistProfile?
+  chatsAsUser      Chat[]            @relation("UserChats")
+  chatsAsTherapist Chat[]            @relation("TherapistChats")
+  sentMessages     Message[]         @relation("MessageSender")
+}
+
+model TherapistProfile {
+  id             String @id @default(cuid())
+  userId         String @unique
+  specialization String
+  bio            String?
+  user           User   @relation(fields: [userId], references: [id])
+}
+
+model Chat {
+  id          String    @id @default(cuid())
+  userId      String?
+  therapistId String
+  createdAt   DateTime  @default(now())
+  closedAt    DateTime?
+  user        User?     @relation("UserChats", fields: [userId], references: [id])
+  therapist   User      @relation("TherapistChats", fields: [therapistId], references: [id])
+  messages    Message[]
+
+  @@index([therapistId])
+  @@index([userId])
+}
+
+model Message {
+  id           String     @id @default(cuid())
+  chatId       String
+  senderType   SenderType
+  senderUserId String?
+  content      String
+  createdAt    DateTime   @default(now())
+  chat         Chat       @relation(fields: [chatId], references: [id])
+  senderUser   User?      @relation("MessageSender", fields: [senderUserId], references: [id])
+
+  @@index([chatId])
+  @@index([senderUserId])
+}

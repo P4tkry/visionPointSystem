@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+:root {
+  --color-ink: #2b1b2e;
+  --color-ink-soft: #5c4b60;
+  --color-cream: #fdf6f0;
+  --color-lavender: #eadff7;
+  --color-blush: #f6e4df;
+  --color-mint: #dfeee7;
+  --color-accent: #b06c92;
+  --color-accent-strong: #8e4a75;
+  --color-border: rgba(60, 28, 54, 0.12);
+  --shadow-soft: 0 40px 90px rgba(91, 51, 97, 0.18);
+  --shadow-card: 0 12px 30px rgba(43, 27, 46, 0.12);
+  --background: #fdf6f0;
+  --foreground: #2b1b2e;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+}
+
+body {
+  background: radial-gradient(
+      circle at top left,
+      rgba(234, 223, 247, 0.8),
+      transparent 55%
+    ),
+    radial-gradient(circle at 80% 10%, rgba(246, 228, 223, 0.9), transparent 50%),
+    var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), "Segoe UI", sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display), "Times New Roman", serif;
+}
+
+.surface-card {
+  background: rgba(253, 246, 240, 0.88);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(18px);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: rise 0.8s ease-out forwards;
+}
+
+.reveal-delay-1 {
+  animation-delay: 0.15s;
+}
+
+.reveal-delay-2 {
+  animation-delay: 0.3s;
+}
+
+.reveal-delay-3 {
+  animation-delay: 0.45s;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
