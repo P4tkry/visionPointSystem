@@ -270,3 +270,4 @@ Każda zmiana:
 - 2026-01-07: Dodano wyjatek w .gitignore dla .env.example.
 - 2026-01-07: Dodano logowanie/rejestracje, sesje JWT, middleware RBAC oraz podstawowe panele.
 - 2026-01-07: Dodano serwer WebSocket, endpointy czatu oraz szkic interfejsu rozmow.
+- 2026-01-07: Dodano podstawowy mechanizm ponownego laczenia WebSocket po rozlaczeniu.

@@ -11,3 +11,4 @@
 - 2026-01-07: Allowed `.env.example` to be committed.
 - 2026-01-07: Added auth utilities, JWT session handling, RBAC middleware, and basic auth/admin/therapist pages.
 - 2026-01-07: Added WebSocket server, chat endpoints, and chat UI skeleton for anonymous and logged-in flows.
+- 2026-01-07: Added basic WebSocket reconnect handling in the chat client.

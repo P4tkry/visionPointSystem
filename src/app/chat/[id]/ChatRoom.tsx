@@ -17,36 +17,54 @@ export default function ChatRoom({ chatId, initialMessages }: ChatRoomProps) {
   const [messages, setMessages] = useState<MessageItem[]>(initialMessages);
   const [draft, setDraft] = useState("");
   const socketRef = useRef<WebSocket | null>(null);
+  const retryRef = useRef(0);
 
   useEffect(() => {
-    const protocol = window.location.protocol === "https:" ? "wss" : "ws";
-    const socket = new WebSocket(`${protocol}://${window.location.host}/ws`);
-    socketRef.current = socket;
+    let active = true;
 
-    socket.addEventListener("open", () => {
-      socket.send(JSON.stringify({ type: "join", chatId }));
-    });
+    const connect = () => {
+      if (!active) return;
+      const protocol = window.location.protocol === "https:" ? "wss" : "ws";
+      const socket = new WebSocket(`${protocol}://${window.location.host}/ws`);
+      socketRef.current = socket;
 
-    socket.addEventListener("message", (event) => {
-      try {
-        const data = JSON.parse(event.data);
-        if (data.type === "message") {
-          setMessages((prev) => [
-            ...prev,
-            {
-              senderType: data.senderType,
-              content: data.content,
-              createdAt: data.createdAt,
-            },
-          ]);
+      socket.addEventListener("open", () => {
+        retryRef.current = 0;
+        socket.send(JSON.stringify({ type: "join", chatId }));
+      });
+
+      socket.addEventListener("message", (event) => {
+        try {
+          const data = JSON.parse(event.data);
+          if (data.type === "message") {
+            setMessages((prev) => [
+              ...prev,
+              {
+                senderType: data.senderType,
+                content: data.content,
+                createdAt: data.createdAt,
+              },
+            ]);
+          }
+        } catch {
+          // ignore invalid payloads
         }
-      } catch {
-        // ignore invalid payloads
-      }
-    });
+      });
+
+      socket.addEventListener("close", () => {
+        if (!active) return;
+        if (retryRef.current < 5) {
+          retryRef.current += 1;
+          setTimeout(connect, 1500);
+        }
+      });
+    };
+
+    connect();
 
     return () => {
-      socket.close();
+      active = false;
+      socketRef.current?.close();
     };
   }, [chatId]);
 
