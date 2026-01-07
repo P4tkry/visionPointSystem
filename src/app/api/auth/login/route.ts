@@ -6,6 +6,7 @@ import {
   getSessionCookieName,
   getSessionMaxAgeSeconds,
 } from "@/lib/session";
+import { getBaseUrl } from "@/lib/redirect";
 
 type LoginInput = {
   email?: string;
@@ -52,7 +53,9 @@ export async function POST(request: Request) {
     role: user.role,
   });
 
-  const response = NextResponse.redirect(new URL("/dashboard", request.url));
+  const response = NextResponse.redirect(
+    new URL("/dashboard", getBaseUrl(request))
+  );
   response.cookies.set(getSessionCookieName(), token, {
     httpOnly: true,
     sameSite: "lax",

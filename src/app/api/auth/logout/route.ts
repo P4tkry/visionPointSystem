@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
 import { getSessionCookieName } from "@/lib/session";
+import { getBaseUrl } from "@/lib/redirect";
 
 export async function POST(request: Request) {
-  const response = NextResponse.redirect(new URL("/", request.url));
+  const response = NextResponse.redirect(new URL("/", getBaseUrl(request)));
   response.cookies.set(getSessionCookieName(), "", {
     httpOnly: true,
     sameSite: "lax",

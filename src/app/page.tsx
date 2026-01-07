@@ -1,4 +1,12 @@
 import Image from "next/image";
+import type { IconType } from "react-icons";
+import {
+  FiHeart,
+  FiShield,
+  FiUsers,
+  FiFeather,
+  FiEyeOff,
+} from "react-icons/fi";
 
 export default function Home() {
   return (
@@ -177,25 +185,23 @@ export default function Home() {
             </a>
           </div>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
-            {[
-              { label: "Anonimowosc", icon: "/icon-anonimowosc.svg" },
-              { label: "Poufnosc", icon: "/icon-poufnosc.svg" },
-              { label: "Empatia", icon: "/icon-empatia.svg" },
-              { label: "Realni specjalisci", icon: "/icon-specjalisci.svg" },
-              { label: "Prostota", icon: "/icon-prostota.svg" },
-            ].map((value) => (
+            {(
+              [
+                { label: "Anonimowosc", Icon: FiEyeOff },
+                { label: "Poufnosc", Icon: FiShield },
+                { label: "Empatia", Icon: FiHeart },
+                { label: "Realni specjalisci", Icon: FiUsers },
+                { label: "Prostota", Icon: FiFeather },
+              ] as { label: string; Icon: IconType }[]
+            ).map(({ label, Icon }) => (
               <div
-                key={value.label}
+                key={label}
                 className="surface-card reveal reveal-delay-3 flex flex-col items-center gap-3 rounded-2xl p-5 text-center text-sm font-semibold text-[var(--color-ink)]"
               >
-                <Image
-                  src={value.icon}
-                  alt=""
-                  width={72}
-                  height={72}
-                  aria-hidden="true"
-                />
-                {value.label}
+                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/80 text-2xl text-[var(--color-accent-strong)]">
+                  <Icon aria-hidden="true" />
+                </div>
+                {label}
               </div>
             ))}
           </div>

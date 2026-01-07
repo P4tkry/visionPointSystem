@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSessionCookieName, verifySessionToken } from "@/lib/session";
+import { getBaseUrl } from "@/lib/redirect";
 
 type ChatInput = {
   therapistId?: string;
@@ -76,6 +77,8 @@ export async function POST(request: Request) {
     },
   });
 
-  const response = NextResponse.redirect(new URL(`/chat/${chat.id}`, request.url));
+  const response = NextResponse.redirect(
+    new URL(`/chat/${chat.id}`, getBaseUrl(request))
+  );
   return response;
 }

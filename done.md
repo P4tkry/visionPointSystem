@@ -16,3 +16,4 @@
 - 2026-01-07: Added Prisma seed script for initial ADMIN and THERAPIST accounts.
 - 2026-01-07: Switched Prisma generator to default output and regenerated client to fix @prisma/client init.
 - 2026-01-07: Added custom SVG hero illustration and value icons to the landing page.
+- 2026-01-07: Switched value icons to react-icons and fixed redirects to respect forwarded host/proto.
